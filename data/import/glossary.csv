@@ -1,0 +1,19 @@
+key,translation,locale
+paypal,PayPal,en_US
+paypal,PayPal,de_DE
+checkout.payment.provider.Paypal,PayPal,en_US
+checkout.payment.provider.Paypal,PayPal,de_DE
+paypal.checkout.payment-method.description,You will be redirected to PayPal to complete your payment.,en_US
+paypal.checkout.payment-method.description,"Sie werden zu PayPal weitergeleitet, um die Zahlung abzuschließen.",de_DE
+paypal.checkout.error.create-order,PayPal is currently not available. Please try again later or choose another payment method.,en_US
+paypal.checkout.error.create-order,PayPal ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut oder wählen Sie eine andere Zahlungsart.,de_DE
+paypal.checkout.error.payment-failed,Your PayPal payment could not be completed.,en_US
+paypal.checkout.error.payment-failed,Ihre PayPal-Zahlung konnte nicht abgeschlossen werden.,de_DE
+paypal.checkout.error.payment-declined,PayPal declined the selected payment source. Please choose another one.,en_US
+paypal.checkout.error.payment-declined,PayPal hat die gewählte Zahlungsquelle abgelehnt. Bitte wählen Sie eine andere.,de_DE
+paypal.checkout.payment-cancelled,You cancelled the PayPal payment. Unpaid orders are cancelled automatically.,en_US
+paypal.checkout.payment-cancelled,Sie haben die PayPal-Zahlung abgebrochen. Unbezahlte Bestellungen werden automatisch storniert.,de_DE
+paypal.checkout.payment-received,Thank you! Your PayPal payment was received.,en_US
+paypal.checkout.payment-received,Vielen Dank! Ihre PayPal-Zahlung ist eingegangen.,de_DE
+paypal.express.error.approval,PayPal Express could not be completed. Please try again or choose another payment method at checkout.,en_US
+paypal.express.error.approval,PayPal Express konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut oder wählen Sie im Checkout eine andere Zahlungsart.,de_DE

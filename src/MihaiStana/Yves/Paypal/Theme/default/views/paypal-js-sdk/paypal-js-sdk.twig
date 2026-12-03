@@ -1,0 +1,24 @@
+{# Defines `window.mihaiStanaPaypalSdk(sdkUrl)`, which loads the PayPal JS SDK once per page under its own namespace. #}
+<script>
+    window.mihaiStanaPaypalSdk = window.mihaiStanaPaypalSdk || (function () {
+        var namespace = 'mihaiStanaPaypal';
+        var loading = null;
+
+        return function (sdkUrl) {
+            if (window[namespace]) {
+                return Promise.resolve(window[namespace]);
+            }
+
+            loading = loading || new Promise(function (resolve, reject) {
+                var script = document.createElement('script');
+                script.src = sdkUrl;
+                script.setAttribute('data-namespace', namespace);
+                script.onload = function () { resolve(window[namespace]); };
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+
+            return loading;
+        };
+    })();
+</script>

@@ -1,0 +1,38 @@
+{% extends template('widget') %}
+
+{% define data = {
+    isEnabled: _widget.isEnabled,
+    sdkUrl: _widget.sdkUrl,
+    amount: _widget.amount,
+    placement: _widget.placement,
+} %}
+
+{% block body %}
+    {% if data.isEnabled %}
+        {% set containerId = 'paypal-pay-later-' ~ random() %}
+        {% set jsConfig = {
+            containerId: containerId,
+            sdkUrl: data.sdkUrl,
+            amount: data.amount,
+            placement: data.placement,
+        } %}
+
+        <div class="paypal-pay-later-message" id="{{ containerId }}"></div>
+        {% include '@Paypal/views/paypal-js-sdk/paypal-js-sdk.twig' %}
+        <script>
+            (function (config) {
+                window.mihaiStanaPaypalSdk(config.sdkUrl).then(function (paypal) {
+                    if (!paypal.Messages) {
+                        return;
+                    }
+
+                    paypal.Messages({
+                        amount: Number(config.amount),
+                        placement: config.placement,
+                        style: {layout: 'text'},
+                    }).render('#' + config.containerId);
+                });
+            })({{ jsConfig | json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_UNESCAPED_SLASHES')) | raw }});
+        </script>
+    {% endif %}
+{% endblock %}

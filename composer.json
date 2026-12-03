@@ -1,0 +1,88 @@
+{
+    "name": "mihai-stana/spryker-paypal",
+    "description": "Direct PayPal (Orders v2) payment integration for Spryker Commerce OS: Yves, Glue and Storefront API, OMS, webhooks, refunds, authorize/capture and PayPal Express.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "spryker",
+        "paypal",
+        "payment",
+        "psp",
+        "oms",
+        "glue"
+    ],
+    "homepage": "https://github.com/mihaistana/spryker-paypal",
+    "authors": [
+        {
+            "name": "Mihai Stana",
+            "email": "mihai@creaclick.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/mihaistana/spryker-paypal/issues",
+        "source": "https://github.com/mihaistana/spryker-paypal"
+    },
+    "require": {
+        "php": ">=8.3",
+        "guzzlehttp/guzzle": "^7.10",
+        "spryker/carts-rest-api": "^5.0.0",
+        "spryker/checkout-extension": "^1.5.0",
+        "spryker/currency": "^4.0.0",
+        "spryker/glue-application": "^1.64.0",
+        "spryker/glue-application-extension": "^1.12.0",
+        "spryker/kernel": "^3.80.0",
+        "spryker/locale": "^4.0.0",
+        "spryker/log": "^3.18.0",
+        "spryker/oms": "^11.50.0",
+        "spryker/oms-extension": "^1.6.0",
+        "spryker/order-payments-rest-api-extension": "^1.0.0",
+        "spryker/payment": "^5.28.0",
+        "spryker/payment-extension": "^1.1.0",
+        "spryker/propel-orm": "^1.21.0",
+        "spryker/quote": "^2.24.0",
+        "spryker/refund": "^5.13.0",
+        "spryker/router": "^1.25.0",
+        "spryker/sales": "^11.77.0",
+        "spryker/step-engine": "^3.7.0",
+        "spryker/storage": "^3.24.0",
+        "spryker/symfony": "^3.19.0",
+        "spryker/transfer": "^3.27.0",
+        "spryker/zed-request": "^3.24.0"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "spryker/code-sniffer": "*",
+        "spryker/testify": "*"
+    },
+    "suggest": {
+        "spryker/api-platform": "Storefront API resource paypal-payment-confirmations (^1.51)"
+    },
+    "autoload": {
+        "psr-4": {
+            "MihaiStana\\": "src/MihaiStana/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MihaiStanaTest\\": "tests/MihaiStanaTest/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "cs-check": "phpcs -p -s",
+        "cs-fix": "phpcbf -p",
+        "stan": "phpstan analyse -c phpstan.neon"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

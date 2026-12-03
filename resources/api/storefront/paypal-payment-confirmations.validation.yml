@@ -1,0 +1,7 @@
+post:
+    paymentIdentifier:
+        - NotBlank:
+              message: paymentIdentifier is required.
+        - Length:
+              max: 64
+              maxMessage: paymentIdentifier cannot exceed 64 characters.

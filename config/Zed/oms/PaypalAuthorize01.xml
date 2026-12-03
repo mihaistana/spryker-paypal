@@ -1,0 +1,295 @@
+<?xml version="1.0"?>
+<!--
+    PayPal, intent AUTHORIZE: the PayPal order is authorized at checkout and captured later
+    from the OMS, typically when the goods are ready to ship.
+
+    PayPal authorizations are valid for 29 days (honor period 3 days). Unused authorizations are
+    voided automatically shortly before they expire.
+
+    Copy this file into your project and adapt fulfillment states as needed. Map the payment method
+    to it with `SalesConstants::PAYMENT_METHOD_STATEMACHINE_MAPPING` and set
+    `PaypalConstants::PAYMENT_INTENT` to `AUTHORIZE`.
+-->
+<statemachine
+    xmlns="spryker:oms-01"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="spryker:oms-01 http://static.spryker.com/oms-01.xsd"
+>
+
+    <process name="PaypalAuthorize01" main="true">
+        <states>
+            <state name="new" display="oms.state.new"/>
+            <state name="payment pending" reserved="true" display="oms.state.payment-pending">
+                <flag>cancellable</flag>
+            </state>
+            <state name="payment check" reserved="true" display="oms.state.payment-pending"/>
+            <state name="authorized" reserved="true" display="oms.state.paid">
+                <flag>cancellable</flag>
+            </state>
+            <state name="capturing" reserved="true" display="oms.state.paid"/>
+            <state name="capture pending" reserved="true" display="oms.state.paid"/>
+            <state name="capture check" reserved="true" display="oms.state.paid"/>
+            <state name="capture failed" reserved="true" display="oms.state.paid"/>
+            <state name="voiding" display="oms.state.canceled"/>
+            <state name="void failed" display="oms.state.canceled"/>
+            <state name="payment failed" display="oms.state.invalid"/>
+            <state name="payment expired" display="oms.state.invalid"/>
+            <state name="cancelled" display="oms.state.canceled"/>
+            <state name="paid" reserved="true" display="oms.state.paid"/>
+            <state name="shipped" reserved="true" display="oms.state.shipped"/>
+            <state name="delivered" display="oms.state.delivered"/>
+            <state name="closed" display="oms.state.closed"/>
+            <state name="refunding" display="oms.state.refunded"/>
+            <state name="refund failed" display="oms.state.delivered"/>
+            <state name="refunded" display="oms.state.refunded"/>
+        </states>
+
+        <transitions>
+            <transition happy="true">
+                <source>new</source>
+                <target>payment pending</target>
+                <event>start payment</event>
+            </transition>
+
+            <!-- Authorization completed by return URL, webhook or a manual sync -->
+
+            <transition happy="true" condition="Paypal/IsAuthorized">
+                <source>payment pending</source>
+                <target>authorized</target>
+            </transition>
+
+            <transition condition="Paypal/IsPaymentFailed">
+                <source>payment pending</source>
+                <target>payment failed</target>
+            </transition>
+
+            <transition>
+                <source>payment pending</source>
+                <target>payment check</target>
+                <event>check payment</event>
+            </transition>
+
+            <transition>
+                <source>payment pending</source>
+                <target>cancelled</target>
+                <event>cancel</event>
+            </transition>
+
+            <transition condition="Paypal/IsAuthorized">
+                <source>payment check</source>
+                <target>authorized</target>
+                <event>evaluate payment</event>
+            </transition>
+
+            <transition condition="Paypal/IsPaymentFailed">
+                <source>payment check</source>
+                <target>payment failed</target>
+                <event>evaluate payment</event>
+            </transition>
+
+            <transition>
+                <source>payment check</source>
+                <target>payment expired</target>
+                <event>evaluate payment</event>
+            </transition>
+
+            <!-- Capture of the authorization -->
+
+            <transition happy="true">
+                <source>authorized</source>
+                <target>capturing</target>
+                <event>capture</event>
+            </transition>
+
+            <transition happy="true" condition="Paypal/IsCaptured">
+                <source>capturing</source>
+                <target>paid</target>
+                <event>evaluate capture</event>
+            </transition>
+
+            <transition condition="Paypal/IsCapturePending">
+                <source>capturing</source>
+                <target>capture pending</target>
+                <event>evaluate capture</event>
+            </transition>
+
+            <transition>
+                <source>capturing</source>
+                <target>capture failed</target>
+                <event>evaluate capture</event>
+            </transition>
+
+            <transition>
+                <source>capture failed</source>
+                <target>capturing</target>
+                <event>retry capture</event>
+            </transition>
+
+            <transition condition="Paypal/IsCaptured">
+                <source>capture pending</source>
+                <target>paid</target>
+            </transition>
+
+            <transition condition="Paypal/IsPaymentFailed">
+                <source>capture pending</source>
+                <target>capture failed</target>
+            </transition>
+
+            <transition>
+                <source>capture pending</source>
+                <target>capture check</target>
+                <event>check capture</event>
+            </transition>
+
+            <transition condition="Paypal/IsCaptured">
+                <source>capture check</source>
+                <target>paid</target>
+                <event>evaluate pending capture</event>
+            </transition>
+
+            <transition condition="Paypal/IsPaymentFailed">
+                <source>capture check</source>
+                <target>capture failed</target>
+                <event>evaluate pending capture</event>
+            </transition>
+
+            <transition>
+                <source>capture check</source>
+                <target>capture pending</target>
+                <event>evaluate pending capture</event>
+            </transition>
+
+            <!-- Void of the authorization -->
+
+            <transition>
+                <source>authorized</source>
+                <target>voiding</target>
+                <event>void</event>
+            </transition>
+
+            <transition>
+                <source>authorized</source>
+                <target>voiding</target>
+                <event>expire authorization</event>
+            </transition>
+
+            <transition>
+                <source>capture failed</source>
+                <target>voiding</target>
+                <event>void</event>
+            </transition>
+
+            <transition condition="Paypal/IsVoided">
+                <source>voiding</source>
+                <target>cancelled</target>
+                <event>evaluate void</event>
+            </transition>
+
+            <transition>
+                <source>voiding</source>
+                <target>void failed</target>
+                <event>evaluate void</event>
+            </transition>
+
+            <transition>
+                <source>void failed</source>
+                <target>voiding</target>
+                <event>retry void</event>
+            </transition>
+
+            <transition>
+                <source>payment failed</source>
+                <target>cancelled</target>
+                <event>abort payment</event>
+            </transition>
+
+            <transition>
+                <source>payment expired</source>
+                <target>cancelled</target>
+                <event>abort payment</event>
+            </transition>
+
+            <!-- Fulfillment -->
+
+            <transition happy="true">
+                <source>paid</source>
+                <target>shipped</target>
+                <event>ship</event>
+            </transition>
+
+            <transition happy="true">
+                <source>shipped</source>
+                <target>delivered</target>
+                <event>deliver</event>
+            </transition>
+
+            <transition happy="true">
+                <source>delivered</source>
+                <target>closed</target>
+                <event>close</event>
+            </transition>
+
+            <!-- Refunds -->
+
+            <transition>
+                <source>paid</source>
+                <target>refunding</target>
+                <event>refund</event>
+            </transition>
+
+            <transition>
+                <source>shipped</source>
+                <target>refunding</target>
+                <event>refund</event>
+            </transition>
+
+            <transition>
+                <source>delivered</source>
+                <target>refunding</target>
+                <event>refund</event>
+            </transition>
+
+            <transition condition="Paypal/IsRefundSuccessful">
+                <source>refunding</source>
+                <target>refunded</target>
+                <event>evaluate refund</event>
+            </transition>
+
+            <transition>
+                <source>refunding</source>
+                <target>refund failed</target>
+                <event>evaluate refund</event>
+            </transition>
+
+            <transition>
+                <source>refund failed</source>
+                <target>refunding</target>
+                <event>retry refund</event>
+            </transition>
+        </transitions>
+
+        <events>
+            <event name="start payment" onEnter="true"/>
+            <event name="check payment" manual="true" timeout="1 hour" command="Paypal/SyncPayment"/>
+            <event name="evaluate payment" onEnter="true"/>
+            <event name="capture" manual="true" command="Paypal/CaptureAuthorization"/>
+            <event name="evaluate capture" onEnter="true"/>
+            <event name="retry capture" manual="true" command="Paypal/CaptureAuthorization"/>
+            <event name="check capture" manual="true" timeout="6 hours" command="Paypal/SyncPayment"/>
+            <event name="evaluate pending capture" onEnter="true"/>
+            <event name="void" manual="true" command="Paypal/VoidAuthorization"/>
+            <event name="expire authorization" timeout="28 days" command="Paypal/VoidAuthorization"/>
+            <event name="evaluate void" onEnter="true"/>
+            <event name="retry void" manual="true" command="Paypal/VoidAuthorization"/>
+            <event name="abort payment" onEnter="true"/>
+            <event name="cancel" manual="true"/>
+            <event name="ship" manual="true"/>
+            <event name="deliver" manual="true"/>
+            <event name="close" timeout="14 days"/>
+            <event name="refund" manual="true" command="Paypal/Refund"/>
+            <event name="evaluate refund" onEnter="true"/>
+            <event name="retry refund" manual="true" command="Paypal/Refund"/>
+        </events>
+    </process>
+
+</statemachine>

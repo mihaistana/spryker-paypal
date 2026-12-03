@@ -1,0 +1,35 @@
+namespace: MihaiStanaTest\Yves\Paypal
+
+paths:
+    tests: .
+    data: ../../../_data
+    support: _support
+    output: ../../../_output
+
+coverage:
+    enabled: true
+    remote: false
+    whitelist: { include: ['../../../../src/*'] }
+
+suites:
+    Quote:
+        path: Quote
+        actor: PaypalQuoteTester
+        modules:
+            enabled:
+                - Asserts
+                - \SprykerTest\Shared\Testify\Helper\Environment
+    Express:
+        path: Express
+        actor: PaypalExpressTester
+        modules:
+            enabled:
+                - Asserts
+                - \SprykerTest\Shared\Testify\Helper\Environment
+    JsSdk:
+        path: JsSdk
+        actor: PaypalJsSdkTester
+        modules:
+            enabled:
+                - Asserts
+                - \SprykerTest\Shared\Testify\Helper\Environment

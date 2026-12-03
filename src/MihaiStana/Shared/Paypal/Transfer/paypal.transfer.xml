@@ -1,0 +1,410 @@
+<?xml version="1.0"?>
+<transfers xmlns="spryker:transfer-01"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="spryker:transfer-01 http://static.spryker.com/transfer-01.xsd">
+
+    <!-- Persisted payment -->
+
+    <transfer name="PaypalPayment" strict="true">
+        <property name="idPaypalPayment" type="int"/>
+        <property name="fkSalesOrder" type="int"/>
+        <property name="orderReference" type="string"/>
+        <property name="paypalOrderId" type="string"/>
+        <property name="intent" type="string"/>
+        <property name="status" type="string"/>
+        <property name="paypalOrderStatus" type="string"/>
+        <property name="authorizationId" type="string"/>
+        <property name="captureId" type="string"/>
+        <property name="currencyCode" type="string"/>
+        <property name="amount" type="int"/>
+        <property name="amountCaptured" type="int"/>
+        <property name="amountRefunded" type="int"/>
+        <property name="payerId" type="string"/>
+        <property name="approveUrl" type="string"/>
+        <property name="returnUrl" type="string"/>
+        <property name="cancelUrl" type="string"/>
+        <property name="locale" type="string"/>
+        <property name="expressOrderId" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalPaymentTransaction" strict="true">
+        <property name="idPaypalPaymentTransaction" type="int"/>
+        <property name="fkPaypalPayment" type="int"/>
+        <property name="type" type="string"/>
+        <property name="requestId" type="string"/>
+        <property name="paypalResourceId" type="string"/>
+        <property name="status" type="string"/>
+        <property name="amount" type="int"/>
+        <property name="currencyCode" type="string"/>
+        <property name="isSuccessful" type="bool"/>
+        <property name="error" type="PaypalApiError"/>
+    </transfer>
+
+    <transfer name="PaypalPaymentCriteria" strict="true">
+        <property name="idSalesOrder" type="int"/>
+        <property name="paypalOrderId" type="string"/>
+    </transfer>
+
+    <!-- Order creation -->
+
+    <transfer name="PaypalCreateOrderRequest" strict="true">
+        <property name="quote" type="Quote"/>
+        <property name="idSalesOrder" type="int"/>
+        <property name="orderReference" type="string"/>
+        <property name="intent" type="string"/>
+        <property name="locale" type="string"/>
+        <property name="returnUrl" type="string"/>
+        <property name="cancelUrl" type="string"/>
+        <property name="userAction" type="string"/>
+        <property name="shippingPreference" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalOrderRequest" strict="true">
+        <property name="requestId" type="string"/>
+        <property name="intent" type="string"/>
+        <property name="referenceId" type="string"/>
+        <property name="invoiceId" type="string"/>
+        <property name="customId" type="string"/>
+        <property name="currencyCode" type="string"/>
+        <property name="fractionDigits" type="int"/>
+        <property name="totalAmount" type="int"/>
+        <property name="itemTotal" type="int"/>
+        <property name="taxTotal" type="int"/>
+        <property name="shippingAmount" type="int"/>
+        <property name="handlingAmount" type="int"/>
+        <property name="discountAmount" type="int"/>
+        <property name="items" type="PaypalOrderItem[]" singular="item"/>
+        <property name="shippingFullName" type="string"/>
+        <property name="shippingAddress" type="PaypalAddress"/>
+        <property name="shippingPreference" type="string"/>
+        <property name="brandName" type="string"/>
+        <property name="locale" type="string"/>
+        <property name="returnUrl" type="string"/>
+        <property name="cancelUrl" type="string"/>
+        <property name="userAction" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalOrderItem" strict="true">
+        <property name="name" type="string"/>
+        <property name="sku" type="string"/>
+        <property name="quantity" type="int"/>
+        <property name="unitAmount" type="int"/>
+        <property name="unitTax" type="int"/>
+    </transfer>
+
+    <transfer name="PaypalAddress" strict="true">
+        <property name="addressLine1" type="string"/>
+        <property name="addressLine2" type="string"/>
+        <property name="city" type="string"/>
+        <property name="region" type="string"/>
+        <property name="postalCode" type="string"/>
+        <property name="countryCode" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalOrderResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="paypalOrderId" type="string"/>
+        <property name="status" type="string"/>
+        <property name="approveUrl" type="string"/>
+        <property name="authorizationId" type="string"/>
+        <property name="authorizationStatus" type="string"/>
+        <property name="captureId" type="string"/>
+        <property name="captureStatus" type="string"/>
+        <property name="payerId" type="string"/>
+        <property name="orderReference" type="string"/>
+        <property name="isRecoverable" type="bool"/>
+        <property name="error" type="PaypalApiError"/>
+        <property name="currencyCode" type="string"/>
+        <property name="payerEmail" type="string"/>
+        <property name="payerGivenName" type="string"/>
+        <property name="payerSurname" type="string"/>
+        <property name="payerPhone" type="string"/>
+        <property name="shippingFullName" type="string"/>
+        <property name="shippingAddress" type="PaypalAddress"/>
+        <property name="customId" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalOrderPatchRequest" strict="true">
+        <property name="paypalOrderId" type="string"/>
+        <property name="order" type="PaypalOrderRequest"/>
+    </transfer>
+
+    <!-- Express checkout -->
+
+    <transfer name="PaypalExpressApprovalRequest" strict="true">
+        <property name="quote" type="Quote"/>
+        <property name="paypalOrderId" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalExpressApprovalResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="quote" type="Quote"/>
+        <property name="error" type="PaypalApiError"/>
+    </transfer>
+
+    <transfer name="PaypalOrderActionRequest" strict="true">
+        <property name="paypalOrderId" type="string"/>
+        <property name="requestId" type="string"/>
+    </transfer>
+
+    <!-- Payment operations on authorizations and captures -->
+
+    <transfer name="PaypalCaptureRequest" strict="true">
+        <property name="authorizationId" type="string"/>
+        <property name="amount" type="int"/>
+        <property name="currencyCode" type="string"/>
+        <property name="fractionDigits" type="int"/>
+        <property name="invoiceId" type="string"/>
+        <property name="isFinalCapture" type="bool"/>
+        <property name="requestId" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalVoidRequest" strict="true">
+        <property name="authorizationId" type="string"/>
+        <property name="requestId" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalRefundRequest" strict="true">
+        <property name="captureId" type="string"/>
+        <property name="amount" type="int"/>
+        <property name="currencyCode" type="string"/>
+        <property name="fractionDigits" type="int"/>
+        <property name="invoiceId" type="string"/>
+        <property name="noteToPayer" type="string"/>
+        <property name="requestId" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalTransactionResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="id" type="string"/>
+        <property name="status" type="string"/>
+        <property name="error" type="PaypalApiError"/>
+    </transfer>
+
+    <!-- Webhooks -->
+
+    <transfer name="PaypalWebhookRequest" strict="true">
+        <property name="rawBody" type="string"/>
+        <property name="authAlgo" type="string"/>
+        <property name="certUrl" type="string"/>
+        <property name="transmissionId" type="string"/>
+        <property name="transmissionSig" type="string"/>
+        <property name="transmissionTime" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalWebhookResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="status" type="string"/>
+        <property name="eventId" type="string"/>
+        <property name="message" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalWebhookEvent" strict="true">
+        <property name="idPaypalWebhookEvent" type="int"/>
+        <property name="eventId" type="string"/>
+        <property name="eventType" type="string"/>
+        <property name="resourceType" type="string"/>
+        <property name="resourceId" type="string"/>
+        <property name="paypalOrderId" type="string"/>
+        <property name="status" type="string"/>
+        <property name="errorMessage" type="string"/>
+        <property name="payload" type="string"/>
+    </transfer>
+
+    <!-- HTTP layer -->
+
+    <transfer name="PaypalApiRequest" strict="true">
+        <property name="method" type="string"/>
+        <property name="path" type="string"/>
+        <property name="body" type="array" singular="bodyField" associative="true"/>
+        <property name="rawBody" type="string"/>
+        <property name="requestId" type="string"/>
+    </transfer>
+
+    <transfer name="PaypalApiResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="httpStatusCode" type="int"/>
+        <property name="body" type="array" singular="bodyField" associative="true"/>
+        <property name="error" type="PaypalApiError"/>
+    </transfer>
+
+    <transfer name="PaypalApiError" strict="true">
+        <property name="httpStatusCode" type="int"/>
+        <property name="name" type="string"/>
+        <property name="message" type="string"/>
+        <property name="debugId" type="string"/>
+        <property name="issues" type="string[]" singular="issue"/>
+    </transfer>
+
+    <!-- Spryker core transfers used by this module -->
+
+    <transfer name="Quote">
+        <property name="uuid" type="string"/>
+        <property name="customerReference" type="string"/>
+        <property name="items" type="Item[]" singular="item"/>
+        <property name="expenses" type="Expense[]" singular="expense"/>
+        <property name="totals" type="Totals"/>
+        <property name="currency" type="Currency"/>
+        <property name="priceMode" type="string"/>
+        <property name="shippingAddress" type="Address"/>
+        <property name="billingAddress" type="Address"/>
+        <property name="billingSameAsShipping" type="bool"/>
+        <property name="customer" type="Customer"/>
+        <property name="payment" type="Payment"/>
+    </transfer>
+
+    <transfer name="Customer">
+        <property name="idCustomer" type="int"/>
+        <property name="customerReference" type="string"/>
+        <property name="email" type="string"/>
+        <property name="salutation" type="string"/>
+        <property name="firstName" type="string"/>
+        <property name="lastName" type="string"/>
+        <property name="isGuest" type="bool"/>
+    </transfer>
+
+    <transfer name="Item">
+        <property name="idSalesOrderItem" type="int"/>
+        <property name="sku" type="string"/>
+        <property name="name" type="string"/>
+        <property name="quantity" type="int"/>
+        <property name="unitSubtotalAggregation" type="int"/>
+        <property name="unitTaxAmountFullAggregation" type="int"/>
+        <property name="shipment" type="Shipment"/>
+    </transfer>
+
+    <transfer name="Expense">
+        <property name="type" type="string"/>
+        <property name="sumPrice" type="int"/>
+        <property name="sumTaxAmount" type="int"/>
+    </transfer>
+
+    <transfer name="Totals">
+        <property name="grandTotal" type="int"/>
+        <property name="priceToPay" type="int"/>
+    </transfer>
+
+    <transfer name="Currency">
+        <property name="code" type="string"/>
+        <property name="fractionDigits" type="int"/>
+    </transfer>
+
+    <transfer name="Shipment">
+        <property name="shippingAddress" type="Address"/>
+    </transfer>
+
+    <transfer name="Address">
+        <property name="phone" type="string"/>
+        <property name="salutation" type="string"/>
+        <property name="email" type="string"/>
+        <property name="firstName" type="string"/>
+        <property name="lastName" type="string"/>
+        <property name="address1" type="string"/>
+        <property name="address2" type="string"/>
+        <property name="address3" type="string"/>
+        <property name="zipCode" type="string"/>
+        <property name="city" type="string"/>
+        <property name="region" type="string"/>
+        <property name="iso2Code" type="string"/>
+    </transfer>
+
+    <transfer name="Payment">
+        <property name="paymentProvider" type="string"/>
+        <property name="paymentMethod" type="string"/>
+        <property name="paymentSelection" type="string"/>
+        <property name="paypal" type="PaypalPayment" strict="true"/>
+    </transfer>
+
+    <transfer name="UpdateOrderPaymentRequest">
+        <property name="paymentIdentifier" type="string"/>
+        <property name="dataPayload" type="array" singular="dataPayload"/>
+    </transfer>
+
+    <transfer name="UpdateOrderPaymentResponse">
+        <property name="isSuccessful" type="bool"/>
+        <property name="paymentIdentifier" type="string"/>
+        <property name="dataPayload" type="array" singular="dataPayload"/>
+    </transfer>
+
+    <transfer name="CheckoutResponse">
+        <property name="isSuccess" type="bool"/>
+        <property name="isExternalRedirect" type="bool"/>
+        <property name="redirectUrl" type="string"/>
+        <property name="saveOrder" type="SaveOrder"/>
+        <property name="errors" type="CheckoutError[]" singular="error"/>
+    </transfer>
+
+    <transfer name="CheckoutError">
+        <property name="message" type="string"/>
+        <property name="errorCode" type="int"/>
+    </transfer>
+
+    <transfer name="SaveOrder">
+        <property name="idSalesOrder" type="int"/>
+        <property name="orderReference" type="string"/>
+    </transfer>
+
+    <transfer name="Refund">
+        <property name="fkSalesOrder" type="int"/>
+        <property name="amount" type="int"/>
+        <property name="items" type="Item[]" singular="item"/>
+    </transfer>
+    <!-- Headless express checkout (Glue REST API) -->
+
+    <transfer name="RestPaypalPayment" strict="true">
+        <property name="paypalOrderId" type="string" restRequestParameter="yes" description="Id of the PayPal Express order approved for this cart."/>
+    </transfer>
+
+    <transfer name="RestPayment">
+        <property name="paypal" type="RestPaypalPayment" description="PayPal Express: the approved PayPal order."/>
+    </transfer>
+
+    <transfer name="RestPaypalExpressOrdersAttributes" strict="true">
+        <property name="cartId" type="string" restRequestParameter="required" description="Uuid of the customer or guest cart."/>
+        <property name="paypalOrderId" type="string" description="Id of the created PayPal order, to pass to the JS SDK `createOrder` callback."/>
+    </transfer>
+
+    <transfer name="RestPaypalExpressApprovalsAttributes" strict="true">
+        <property name="cartId" type="string" restRequestParameter="required" description="Uuid of the customer or guest cart."/>
+        <property name="paypalOrderId" type="string" restRequestParameter="required" description="`orderID` from the JS SDK `onApprove` callback."/>
+        <property name="customer" type="RestCustomer" description="Buyer from PayPal; send as `customer` in POST /checkout."/>
+        <property name="shippingAddress" type="RestAddress" description="Shipping address selected on PayPal; use for shipments and billing in POST /checkout."/>
+    </transfer>
+
+    <transfer name="RestCustomer">
+        <property name="salutation" type="string"/>
+        <property name="firstName" type="string"/>
+        <property name="lastName" type="string"/>
+        <property name="email" type="string"/>
+    </transfer>
+
+    <transfer name="RestAddress">
+        <property name="salutation" type="string"/>
+        <property name="firstName" type="string"/>
+        <property name="lastName" type="string"/>
+        <property name="address1" type="string"/>
+        <property name="address2" type="string"/>
+        <property name="address3" type="string"/>
+        <property name="zipCode" type="string"/>
+        <property name="city" type="string"/>
+        <property name="iso2Code" type="string"/>
+        <property name="phone" type="string"/>
+    </transfer>
+
+    <transfer name="RestUser">
+        <property name="naturalIdentifier" type="string"/>
+        <property name="surrogateIdentifier" type="int"/>
+    </transfer>
+
+    <transfer name="QuoteResponse">
+        <property name="isSuccessful" type="bool"/>
+        <property name="quoteTransfer" type="Quote"/>
+    </transfer>
+
+    <transfer name="RestErrorMessage">
+        <property name="status" type="int"/>
+        <property name="code" type="string"/>
+        <property name="detail" type="string"/>
+    </transfer>
+
+</transfers>

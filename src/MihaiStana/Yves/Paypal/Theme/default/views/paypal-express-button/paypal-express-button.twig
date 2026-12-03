@@ -1,0 +1,58 @@
+{% extends template('widget') %}
+
+{% define data = {
+    isEnabled: _widget.isEnabled,
+    sdkUrl: _widget.sdkUrl,
+} %}
+
+{% block body %}
+    {% if data.isEnabled %}
+        {% set containerId = 'paypal-express-' ~ random() %}
+        {% set jsConfig = {
+            containerId: containerId,
+            sdkUrl: data.sdkUrl,
+            createOrderUrl: path('paypal-express-create-order'),
+            approveUrl: path('paypal-express-approve'),
+            cartUrl: path('cart'),
+        } %}
+
+        <div class="paypal-express" id="{{ containerId }}"></div>
+        {% include '@Paypal/views/paypal-js-sdk/paypal-js-sdk.twig' %}
+        <script>
+            (function (config) {
+                var post = function (url, body) {
+                    return fetch(url, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+                        body: JSON.stringify(body || {}),
+                    }).then(function (response) {
+                        return response.json().then(function (data) {
+                            if (!response.ok) {
+                                throw data;
+                            }
+
+                            return data;
+                        });
+                    });
+                };
+
+                var leave = function (data) {
+                    window.location.assign((data && data.redirectUrl) || config.cartUrl);
+                };
+
+                window.mihaiStanaPaypalSdk(config.sdkUrl).then(function (paypal) {
+                    paypal.Buttons({
+                        createOrder: function () {
+                            return post(config.createOrderUrl).then(function (data) { return data.id; });
+                        },
+                        onApprove: function (data) {
+                            return post(config.approveUrl, {orderId: data.orderID}).then(leave, leave);
+                        },
+                        onError: leave,
+                    }).render('#' + config.containerId);
+                });
+            })({{ jsConfig | json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_UNESCAPED_SLASHES')) | raw }});
+        </script>
+    {% endif %}
+{% endblock %}

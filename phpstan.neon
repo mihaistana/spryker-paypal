@@ -1,0 +1,7 @@
+parameters:
+    level: 8
+    paths:
+        - src/
+    # Generated\Shared\Transfer\* and Orm\* classes only exist inside a Spryker project.
+    # Run the full analysis from a host project where the package is installed and
+    # `console transfer:generate` / `console propel:model:build` have been executed.

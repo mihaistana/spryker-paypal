@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../vendor/spryker/api-platform/resources/schemas/api-resource-schema-v1.json
+resource:
+    name: PaypalPaymentConfirmations
+    shortName: paypal-payment-confirmations
+    description: Confirms a PayPal payment after the buyer returned from PayPal (headless checkouts).
+
+    processor: MihaiStana\Glue\Paypal\Api\Storefront\Processor\PaypalPaymentConfirmationsStorefrontProcessor
+
+    operations:
+        - type: Post
+          description: 'Captures or authorizes the approved PayPal order. Idempotent: safe to call again for the same token.'
+          normalizationContext:
+              gen_id: false
+
+    properties:
+        paymentIdentifier:
+            type: string
+            identifier: true
+            writable: true
+            required: true
+            description: The `token` query parameter PayPal appends to the return URL (the PayPal order id).
+            openapiContext:
+                example: 5O190127TN364715T
+        paymentStatus:
+            type: string
+            writable: false
+            description: '`completed`: captured or authorized. `declined`: send the buyer to `approveUrl` to choose another funding source. `failed`: the payment failed, the order is cancelled.'
+            openapiContext:
+                example: completed
+                schema:
+                    enum: [completed, declined, failed]
+        orderReference:
+            type: string
+            writable: false
+            description: Reference of the shop order the payment belongs to.
+            openapiContext:
+                example: DE--1
+        approveUrl:
+            type: string
+            writable: false
+            description: PayPal approve link, only set when `paymentStatus` is `declined`.
+            openapiContext:
+                example: https://www.sandbox.paypal.com/checkoutnow?token=5O190127TN364715T
+        errorName:
+            type: string
+            writable: false
+            description: PayPal error name, only set when `paymentStatus` is `failed`.
+            openapiContext:
+                example: UNPROCESSABLE_ENTITY

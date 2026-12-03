@@ -1,0 +1,9 @@
+/vendor/
+/composer.lock
+/tests/_output/
+/tests/**/_support/_generated/
+/.phpunit.cache/
+/.phpcs-cache
+.idea/
+.vscode/
+.DS_Store
